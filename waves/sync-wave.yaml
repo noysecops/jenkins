@@ -66,15 +66,16 @@ metadata:
   name: four
   annotations:
     argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
 spec:
   replicas: 1
   selector:
     matchLabels:
-      tier: four
+      tier: test
   template:
     metadata:
       labels:
-        tier: four
+        tier: test
     spec:
       containers:
         - name: main
@@ -88,9 +89,10 @@ metadata:
   name: five
   annotations:
     argocd.argoproj.io/sync-wave: "3"
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
 spec:
   selector:
-    tier: four
+    tier: test
   ports:
     - protocol: TCP
       port: 8080
@@ -104,7 +106,6 @@ metadata:
   annotations:
     argocd.argoproj.io/hook: PostSync
     argocd.argoproj.io/sync-wave: "1"
-    argocd.argoproj.io/hook-delete-policy: HookSucceeded
 spec:
   backoffLimit: 0
   template:
@@ -113,6 +114,6 @@ spec:
       containers:
         - name: notify
           image: alpine:latest
-          command: ["sh", "-c", "echo 'PostSync / wave 1 -> notify Slack + warm cache'; sleep 3"]
+          command: ["sh", "-c", "echo 'PostSync / wave 1 -> notify Slack + warm cache'; sleep 60"]
 
 
