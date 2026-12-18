@@ -33,7 +33,7 @@ spec:
     spec:
       restartPolicy: Never
       containers:
-        - name: migrate
+        - name: two
           image: alpine:latest
           command: ["sh", "-c", "echo 'PreSync / wave 2 '; sleep 5"]
 ---
@@ -72,7 +72,7 @@ spec:
     spec:
       restartPolicy: Never
       containers:
-        - name: three
+        - name: four
           image: alpine:latest
           command: ["sh", "-c", "echo 'Sync hook / wave 2'; sleep 3"]
 
@@ -92,7 +92,7 @@ spec:
     spec:
       restartPolicy: Never
       containers:
-        - name: three
+        - name: five
           image: alpine:latest
           command: ["sh", "-c", "echo 'Sync hook / wave 3'; sleep 3"]
 ---
@@ -110,7 +110,7 @@ spec:
     spec:
       restartPolicy: Never
       containers:
-        - name: notify
+        - name: six
           image: alpine:latest
           command: ["sh", "-c", "echo 'PostSync / wave 1'; sleep 60"]
 
